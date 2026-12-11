@@ -1,8 +1,33 @@
-# pytest cache directory #
+# UI-автотесты для веб-приложения Cross Web (Python + Playwright)
 
-This directory contains data from the pytest's cache plugin,
-which provides the `--lf` and `--ff` options, as well as the `cache` fixture.
+Набор автоматизированных UI-тестов на базе **Python**, **Pytest** и **Playwright**, покрывающий 34 тестовых сценария основного меню и ключевых пользовательских разделов.
 
-**Do not** commit this to version control.
+## Структура проекта
 
-See [the docs](https://docs.pytest.org/en/stable/how-to/cache.html) for more information.
+* `conftest.py` — фикстура авторизации (`logged_in_page`) с загрузкой учетных данных из переменных окружения.
+* `test_menu.py` — проверка логотипа, перехода к созданию отчёта, выхода из системы и фиксация бага с возвратом кнопкой «Назад» (`xfail`).
+* `test_templates.py` — работа с каталогом шаблонов, вложенными папками, поиском и фиксация бага пустой папки (`xfail`).
+* `test_reports.py` — полный цикл CRUD-операций с папками (создание, валидация длины и дубликатов, удаление), поиск и управление отчётами.
+* `test_settings.py` — переключение разделителя форматов, настройка округления статистик, проверка граничных значений и поиск параметров.
+
+## Установка и запуск
+
+1. **Клонировать репозиторий и создать виртуальное окружение:**
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+
+2. **Установить зависимости и браузеры Playwright:**
+   ```bash
+   pip install -r requirements.txt
+   playwright install chromium
+   ```
+
+3. **Настроить переменные окружения:**
+   Скопировать `.env.example` в `.env` и заполнить тестовый URL, логин и пароль.
+
+4. **Запустить автотесты:**
+   ```bash
+   pytest --html=report.html --self-contained-html
+   ```
